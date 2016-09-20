@@ -1,5 +1,5 @@
 ____
-.Info
+.*Info*
 The complete documentation can be found in the core project: https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
 ____
 The knowledgefinder dataimporter is an extension of the solr

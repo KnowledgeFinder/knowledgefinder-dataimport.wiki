@@ -123,11 +123,11 @@ location of the metadata files.
         <!-- the order of the transformer is the order in which they are executed. 
             The order of the fields are not important -->
         <entity name="file" processor="FileListEntityProcessor"
-            baseDir="/path/to/your/workspace\de.dlr.knowledgefinderII.dataimport.config.example.data\metadata"
+            baseDir="/path/to/your/workspace\KnowledgeFinderDataimport/dataimport.config.example.data\metadata"
             fileName=".*xml" rootEntity="false" datasource="null"
             transformer="de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer">
             <field column="filePath"
-                filePrefix="/path/to/your/workspace\de.dlr.knowledgefinderII.dataimport.config.example.data\documents"
+                filePrefix="/path/to/your/workspace\KnowledgeFinderDataimport/dataimport.config.example.data\documents"
                 fileSuffix=".pdf" oldFileSuffix=".xml" srcColName="file"/>
             <!-- import file content -->
             <entity name="metadataImport" processor="XPathEntityProcessor"

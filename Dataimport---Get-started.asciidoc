@@ -4,8 +4,7 @@
 
 Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-link:KnowledgeFinder-II---Prerequisites[KnowledgeFinder II
-- Prerequisites]
+https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites]
 
 toc::[]
 
@@ -38,23 +37,18 @@ Clone
 
 
 
-1.  * clone the repository at
-https://gitlab-ee.sc.dlr.de/KnowledgeFinder/KnowledgeFinder.git
+* clone the repository at
+https://github.com/KnowledgeFinder/KnowledgeFinderDataimport next to the parent Repository at 
 * When using eclipse you can import the with the wizard for existing
 maven projects +
- +
+ 
 
-
-
-Icon
 
 To build the project another configuration project is needed. In the
-following the link:Example-configuration[example
-project]is used to describe a basic configuration.
+following the https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/Example-configuration[example project]is used to describe a basic configuration.
 
 A list of configuration projects can be found at
-link:KnowledgeFinder-II---Instances[KnowledgeFinder II -
-Instances].
+https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II - Instances].
 
 The things needed for the example project are already included in the
 KnowledgeFinder Repository
@@ -67,25 +61,21 @@ Build project
 http://knowledgefinderII.instance.name[knowledgefinderII.instance.name]
 in de.dlr.knowledgefinderII to the name of the configuration project in
 this case "example"
-+
-Icon
 
 Instead of changing the property in the pom file it is also possible to
 add -DknowledgefinderII.instance.name=\{configuration project} to the
 maven goal
 * Command line:
-+
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./de.dlr.knowledgefinderII.dataimport/
+cd ./KnowledgeFinderDataimport/
 mvn clean install
 ----
-+
 If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/de.dlr.knowledgefinderII.dataimport}`, goal
+`${workspace_loc:/KnowledgeFinderII Dataimport}`, goal
 `clean install`` `to build the data import project.
 
 [[Dataimport-Getstarted-DeploySolr]]
@@ -110,7 +100,7 @@ java -jar {UnzipDirectory}/solr-4.8.1/example/start.jar
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
 cd {UnzipDirectory}\solr-4.8.1\example
-java -jar -Dsolr.solr.home={workspace_loc}\de.dlr.knowledgefinderII.dataimport.config.example start.jar
+java -jar -Dsolr.solr.home={clone_loc}\KnowledgeFinderDataimport/dataimport.config.example start.jar
 ----
 
 

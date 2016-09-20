@@ -56,5 +56,4 @@ Available Pages:
 *** link:Dataimport---Schema[Dataimport - Schema]
 *** link:Dataimport---Testing[Dataimport - Testing]
 *** link:Dataimport---Transformer[Dataimport -Transformer]
-** link:Dataimport---Licenses[Dataimport - Licenses]
 ** link:Dataimport---User-Documentation[Dataimport -User Documentation]

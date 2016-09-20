@@ -1,0 +1,216 @@
+:toc:
+:toclevels: 4
+:toc-placement!:
+toc::[]
+These sites shows how to install the KnowledgeFinder II - Dataimporter
+on a server.
+
+[[Dataimport-AdministrationDocumentation-Installinstructions]]
+Install instructions
+--------------------
+
+1.  install solr +
+e.g. by coping the solr zip to /opt and unzip it
+2.  configure solr +
+e.g. by coping the tar.gz compiled by the dataimport project to
+/srv/PROJECT_NAME/solrIndex and unzip it
+3.  change the config values to your needs (should be described in the
+configuration project) +
+e.g. see link:Example-configuration[Example configuration]
+4.  create a service configuration to start and stop solr +
+e.g. by adapting the the example service configuration to your system
+and save it under /etc/init.d/solr +
+the service can than be started or stoped with /etc/init.d/solr start
+(or stop) +
+IMPORTANT: maybe the user rights needs to be adapted: e.g. with chmod +x
+/etc/init.d/solr
+5.  start solr +
+to verify that solr is started call http://SERVER_NAME:8983/solr
+6.  index data +
+e.g. by using the solr webinterface +
+to automate the indexing process, create an automatisation script (see
+blow) in /srv/PROJECT_NAME/bin and call it with a cron jop
+
+[[Dataimport-AdministrationDocumentation-InstallinaServletContainer]]
+Install in a Servlet Container
+------------------------------
+
+Icon
+
+How to install Solr in differents servlet containers is detailed
+described in the online documentation of Apache Solr
+(http://wiki.apache.org/solr/SolrInstall)
+
+[[Dataimport-AdministrationDocumentation-Security]]
+Security
+--------
+
+https://wiki.apache.org/solr/SolrSecurity
+
+Icon
+
+First and foremost, Solr does not concern itself with security either at
+the document level or the communication level. It is strongly
+recommended that the application server containing Solr be firewalled
+such the only clients with access to Solr are your own. A
+default/example installation of Solr allows any client with access to it
+to add, update, and delete documents (and of course search/read too),
+including access to the Solr configuration and schema files and the
+administrative user interface.   
+
+Besides limiting port access to the Solr server, standard Java web
+security can be added by tuning the container and the Solr web
+application configuration itself via web.xml. For example, all /update
+URLs could require HTTP authentication.   
+
+If there is a need to provide query access to a Solr server from the
+open internet, it is highly recommended to use a proxy, such as
+https://github.com/evolvingweb/ajax-solr/wiki/Solr-proxies[one of
+these].
+
+[[Dataimport-AdministrationDocumentation-ExampleofServiceconfigurationforDebianmachines]]
+Example of Service configuration for Debian machines
+----------------------------------------------------
+
+*/etc/init.d/solr*
+
+[source,theme:,Default;,brush:,bash;,gutter:,false]
+----
+#!/bin/bash
+#startup script for the Solr server
+#
+# description: Starts and stops the Solr with Jetty daemon.
+# processname: solr (java)
+# pidfile: /var/run/solr.pid
+
+JAVA_7_HOME=/path/to/java
+SOLR_HOME=/svr/PROJECT_NAME/solrIndex/UNZIPED_SOLR_CONFIG_FOLDER
+JETTY_HOME=/path/to/solr/example/
+STOP_PORT=8079
+STOP_KEY=keyStopSolr
+
+case $1
+in
+
+start)
+export JAVA_HOME=$JAVA_7_HOME
+java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar &
+;;
+
+stop)
+export JAVA_HOME=$JAVA_7_HOME
+java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar --stop
+;;
+
+restart)
+export JAVA_HOME=$JAVA_7_HOME
+java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar --stop
+java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar &
+;;
+
+*)
+echo "Usage: /etc/init.d/solr start|stop|restart"
+;;
+
+esac
+exit 0
+----
+
+*systemd service file(untested)*
+
+[source,theme:,Default;,brush:,bash;,gutter:,false]
+----
+Environment="JAVA_HOME=/path/to/java"
+Environment="SOLR_HOME=/svr/PROJECT_NAME/solrIndex/UNZIPED_SOLR_CONFIG_FOLDER"
+Environment="JETTY_HOME=/path/to/solr/example/"
+Environment="STOP_PORT=8079"
+Environment="STOP_KEY=keyStopSolr"
+
+[Unit]
+Description=Starts and stops the Solr with Jetty daemon.
+PIDFile=/var/run/solr.pid
+
+[Service]
+ExecStart=java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar &
+ExecStop=java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar --stop
+[Install]
+WantedBy=multi-user.target
+----
+
+
+
+[[Dataimport-AdministrationDocumentation-ExampelIndexautomatisationscript]]
+Exampel Index automatisation script
+-----------------------------------
+
+* The `CONFIGURATION-NAME` is the name of the maven build, i.e.
+`config.example-1.0.0-SNAPSHOT.tar.gz`
+
+[source,theme:,Default;,brush:,java;,gutter:,false]
+----
+#!/bin/bash
+
+function log() {
+    echo "`date`: $1";
+}
+
+function check() {
+    if [ $? -ne 0 ]; then
+        log $1;
+        exit 0;
+    fi;
+
+}
+
+# check if there is an update in the data
+log "Checking SVN status";
+REMOTE_REPO="https://REMOTE-SVN-HOST/SVN/PATH"
+LOCAL_REPO="/local/svn/path"
+USER_REPO="USER_NAME"
+PASSW_REPO="****"
+
+REMOTE_REV=`svn info --username $USER_REPO --password $PASSW_REPO $REMOTE_REPO --no-auth-cache | grep '^Revision:' | awk '{print $2}'`
+LOCAL_REV=`svn info $LOCAL_REPO | grep '^Revision:' | awk '{print $2}'`
+
+#if [ $REMOTE_REV -eq $LOCAL_REV ]; then
+#    log "No updated data found. Done.";
+#else
+    TODAY=$(date +"%Y-%m-%d-%H-%M-%S");
+    BACKUP="/srv/PROJECT_NAME/solrIndex/backup";
+
+    # update data
+    #log "Updating SVN";
+    #svn update --username $USER_REPO --password $PASSW_REPO $LOCAL_REPO --no-auth-cache; 
+    #check "ERROR: SVN update failed";
+
+    # archive current index
+    log "Backup current index";
+    mkdir $BACKUP/$TODAY;
+    cp /srv/PROJECT_NAME/solrIndex/CONFIGURATION-NAME/PROJECT_NAME/data/index/* $BACKUP/$TODAY/;
+    check "ERROR: Backup failed";
+    # remove old backups
+    find $BACKUP -maxdepth 1 -type d -printf '%T@ %i\n' | sort -n | head -n -6 | while read tstamp inode
+        do
+            find $BACKUP -inum "$inode" -exec rm -rf {} \;
+        done
+    
+    # build new index
+    log "Building new index";
+    curl http://localhost:8983/solr/PROJECT_NAME/dataimport?command=full-import
+    # todo check if failed;
+
+    log "Done.";
+#fi;
+
+#EOF
+----
+
+[[Dataimport-AdministrationDocumentation-ChangePasswordforSVNaccess]]
+Change Password for SVN access +
+--------------------------------
+
+1.  Navigate to the Indexing automatisation script (probably in
+/srv/PROJECT_NAME/bin)
+2.  Modify the script and update the variable PASSW_REPO in the
+beginning of the script. +
+

@@ -1,0 +1,60 @@
+The knowledgefinder dataimporter is an extension of the solr
+dataimporter. It provides a simple way to extract and import the
+metadata from SVN repositories into a Solr Index
+(http://lucene.apache.org/solr/). It also provides various transformers
+to simplify the import process.
+
+[[KnowledgeFinderII-Dataimport-Features]]
+Features
+~~~~~~~~
+
+* Extracting information from: +
+** SVN Local Working Copy
+** SVN Remote Working Copy (with authentication user/password)
+** XML files
+* Data Transformers:
+** Exclude values from a list
+**  Intervals of date in Datetime values (Start and End)
+** List of dictionaries in separated columns
+** Unique Document-ID generator
+** Get file path to similar named file by providing prefix and suffix
+(useful when splitting up in two separate files for metadata and
+content)
+** …
+
+
+
+A list of configuration projects can be found at
+link:KnowledgeFinder-II---Instances[KnowledgeFinder II -
+Instances]
+
+[[KnowledgeFinderII-Dataimport-Documentation]]
+Documentation
+~~~~~~~~~~~~~
+
+* link:Dataimport---User-Documentation[Dataimport - User
+Documentation]
+* link:Dataimport---Developer-Documentation[Dataimport -
+Developer Documentation]
+* link:Dataimport---Administration-Documentation[Dataimport - Administration Documentation]
+* link:Dataimport---Licenses[Dataimport - Licenses]
+
+
+
+
+
+image:attachments/37498756/64192749.png[image,width=500]
+
+[[available-pages]]
+Available Pages:
+~~~~~~~~~~~~~~~~
+
+* link:KnowledgeFinder-II---Dataimport[KnowledgeFinderII - Dataimport]
+** link:Dataimport---Administration-Documentation[Dataimport- Administration Documentation]
+** link:Dataimport---Developer-Documentation[Dataimport- Developer Documentation]
+*** link:Dataimport---Get-started[Dataimport - Getstarted]
+*** link:Dataimport---Schema[Dataimport - Schema]
+*** link:Dataimport---Testing[Dataimport - Testing]
+*** link:Dataimport---Transformer[Dataimport -Transformer]
+** link:Dataimport---Licenses[Dataimport - Licenses]
+** link:Dataimport---User-Documentation[Dataimport -User Documentation]

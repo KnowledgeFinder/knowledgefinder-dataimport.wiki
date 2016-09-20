@@ -1,0 +1,164 @@
+:toc:
+:toclevels: 4
+:toc-placement!:
+
+Before starting, please make sure you already set up the general
+KnowledgeFinder requirements:
+link:KnowledgeFinder-II---Prerequisites[KnowledgeFinder II
+- Prerequisites]
+
+toc::[]
+
+[[Dataimport-Getstarted-InstalltheprerequisitesInstall]]
+Install the prerequisites[[Dataimport-Getstarted-Install]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[[Dataimport-Getstarted-ApacheSolr4.10.2]]
+Apache Solr 4.10.2
+^^^^^^^^^^^^^^^^^^
+
+* Download and unzip http://archive.apache.org/dist/lucene/solr/[Apache
+Solr 4.10.2] to an appropriate folder in your filesystem.
+* Test if it runs: +
+** change to the directory _\{UnzipDirectory}/solr-4.10.2/example_ and
+run _java -jar start.jar_
+** Solr intance should be running at http://localhost:8983/solr/
+
+[[Dataimport-Getstarted-Checkout,Build,andDeployCheckoutBuildDeploy]]
+Checkout, Build, and Deploy[[Dataimport-Getstarted-CheckoutBuildDeploy]]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[[Dataimport-Getstarted-Deployproject]]
+Deploy project
+^^^^^^^^^^^^^^
+
+[[Dataimport-Getstarted-Clone]]
+Clone
++++++
+
+
+
+1.  * clone the repository at
+https://gitlab-ee.sc.dlr.de/KnowledgeFinder/KnowledgeFinder.git
+* When using eclipse you can import the with the wizard for existing
+maven projects +
+ +
+
+
+
+Icon
+
+To build the project another configuration project is needed. In the
+following the link:Example-configuration[example
+project]is used to describe a basic configuration.
+
+A list of configuration projects can be found at
+link:KnowledgeFinder-II---Instances[KnowledgeFinder II -
+Instances].
+
+The things needed for the example project are already included in the
+KnowledgeFinder Repository
+
+[[Dataimport-Getstarted-Buildproject]]
+Build project
++++++++++++++
+
+* Set the property
+http://knowledgefinderII.instance.name[knowledgefinderII.instance.name]
+in de.dlr.knowledgefinderII to the name of the configuration project in
+this case "example"
++
+Icon
+
+Instead of changing the property in the pom file it is also possible to
+add -DknowledgefinderII.instance.name=\{configuration project} to the
+maven goal
+* Command line:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd ./de.dlr.knowledgefinderII.dataimport/
+mvn clean install
+----
++
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
+g. to `-Xmx512m`.
+* Eclipse: 
+** Add new Maven Run Configuration with base directory
+`${workspace_loc:/de.dlr.knowledgefinderII.dataimport}`, goal
+`clean install`` `to build the data import project.
+
+[[Dataimport-Getstarted-DeploySolr]]
+Deploy Solr
+^^^^^^^^^^^
+
+[[Dataimport-Getstarted-StartSolr]]
+Start Solr
+++++++++++
+
+To start Solr do one of the folowing:
+
+* On *Linux* set up SOLR_HOME pointing to the Solr Index folder (i.e.
+\{workspace_loc}/solr_index) and run Solr:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+java -jar {UnzipDirectory}/solr-4.8.1/example/start.jar
+----
+* On *Windows* run Solr with the solr.home.home parameter:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd {UnzipDirectory}\solr-4.8.1\example
+java -jar -Dsolr.solr.home={workspace_loc}\de.dlr.knowledgefinderII.dataimport.config.example start.jar
+----
+
+
+
+To import the documents you have to replace some values in the
+`data-conf.xml` file of the dataimport configuration.``Replace the
+`baseDir="/path/to/your/workspace"` and
+`relatedFileUrlPrefix="/path/to/your/workspace"` with your checkout
+location of the metadata files.
+
+
+
+*data-conf.xml*
+
+[source,theme:,Default;,brush:,xml;,gutter:,false]
+----
+<dataSource type="FileDataSource" />
+    <document>
+        <!-- the same transformers need to be defined for all entities -->
+        <!-- the order of the transformer is the order in which they are executed. 
+            The order of the fields are not important -->
+        <entity name="file" processor="FileListEntityProcessor"
+            baseDir="/path/to/your/workspace\de.dlr.knowledgefinderII.dataimport.config.example.data\metadata"
+            fileName=".*xml" rootEntity="false" datasource="null"
+            transformer="de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer">
+            <field column="filePath"
+                filePrefix="/path/to/your/workspace\de.dlr.knowledgefinderII.dataimport.config.example.data\documents"
+                fileSuffix=".pdf" oldFileSuffix=".xml" srcColName="file"/>
+            <!-- import file content -->
+            <entity name="metadataImport" processor="XPathEntityProcessor"
+                forEach="/documents/document" url="${file.fileAbsolutePath}"
+----
+
+Now you can start the dataimport in your solr instance.
+
+
+
+The instance should be running at http://localhost:8983/solr/ with the example Index at http://localhost:8983/solr/#/example.
+
+Before you can use the index you have to populate them. For that do the
+following:
+
+1.  On the solr site select the desired core from the Core Selector on
+the left side.
+2.  Go to the Dataimport view and press "Execute".
+3.  The bash where Solr is running should now display the process of the
+data import.
+4.  Wait till the import process finished
+
+
+

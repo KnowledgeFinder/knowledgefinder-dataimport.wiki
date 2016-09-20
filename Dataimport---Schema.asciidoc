@@ -1,0 +1,87 @@
+
+*You can find more information about the file schema.xml and how to use
+it in
+http://wiki.apache.org/solr/SchemaXml[http://wiki.apache.org/solr/SchemaXml]*
+
+[[Dataimport-Schema-Predefiendcommentypes]]
+Predefiend commen types
+~~~~~~~~~~~~~~~~~~~~~~~
+
+This field types can be used without further configuration in
+KnowledgeFinder II:
+
+[width="100%",cols="50%,50%",options="header",]
+|=======================================================================
+|type |explanation
+|string |The string type is not analyzed, but indexed/stored verbatim.
+It supports doc values but in that case the field needs to be
+single-valued and either required or have a default value.
+
+|float | 
+
+|long | 
+
+|tdate |A date in UTC time with the format YYYY-MM-DDThh:mm:ssZ (eg
+1997-07-16T19:20:30Z)
+
+|boolean | 
+
+|text_general |A general text field that has reasonable, generic
+cross-language defaults: it tokenizes with StandardTokenizer, removes
+stop words from case-insensitive and down cases. At query time only, it
+also applies synonyms.
+
+|alphaOnlySort |Sort alphabetically. (Ignoring any leading numbers.)
+
+|ignored |Fields of this type are by default not stored or indexed
+|=======================================================================
+
+Please notice:
+
+* Text highlighting for words matching the search term(s) does not work
+with type "string", instead use "text_general".
+
+[[Dataimport-Schema-AddinganattributetotheFull-TextSearch]]
+Adding an attribute to the Full-Text Search
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the file solrconfig.xml is defined which field is used by Solr as
+"default field (df)" for searching, in this case "full_text_search".
+
+*solrconfig.xml*
+
+[source,theme:,Default;,brush:,xml;,gutter:,false]
+----
+...
+<requestHandler name="/select" class="solr.SearchHandler">
+        <lst name="defaults">
+            ...
+            <str name="df">full_text_search</str>
+            ...
+        </lst>
+...
+</requestHandler>
+----
+
+Thus we have to define a copy of the attribute (p.e. description) into
+this field:
+
+*schema.xml*
+
+[source,theme:,Default;,brush:,xml;,gutter:,false]
+----
+...
+<fields>
+    ...
+    <copyField source="description" dest="full_text_search" />
+    ...
+</fields>
+...
+----
+
+Now we have to reload the configuration and regenerate the index (see:
+https://wiki.dlr.de/confluence/display/SC/Solr+Index+-+Getting+started#SolrIndex-Gettingstarted-ImportDatafromSVNRepository[Import
+Data from SVN Repository]).
+
+
+

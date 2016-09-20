@@ -1,3 +1,6 @@
+.Info
+The complete documentation can be found in the core project: https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
+
 The knowledgefinder dataimporter is an extension of the solr
 dataimporter. It provides a simple way to extract and import the
 metadata from SVN repositories into a Solr Index

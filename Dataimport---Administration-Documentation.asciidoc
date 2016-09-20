@@ -16,7 +16,7 @@ e.g. by coping the tar.gz compiled by the dataimport project to
 /srv/PROJECT_NAME/solrIndex and unzip it
 3.  change the config values to your needs (should be described in the
 configuration project) +
-e.g. see link:Example-configuration[Example configuration]
+e.g. see https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/Example-configuration[Example configuration]
 4.  create a service configuration to start and stop solr +
 e.g. by adapting the the example service configuration to your system
 and save it under /etc/init.d/solr +

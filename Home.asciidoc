@@ -1,11 +1,13 @@
-____
-.*Info*
-The complete documentation can be found in the core project: https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
-____
+ifdef::env-github[]
+:note-caption: :information_source:
+endif::[]
+
+NOTE: The complete documentation can be found in the core project: link:https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
+
 The knowledgefinder dataimporter is an extension of the solr
 dataimporter. It provides a simple way to extract and import the
 metadata from SVN repositories into a Solr Index
-(http://lucene.apache.org/solr/). It also provides various transformers
+(link:http://lucene.apache.org/solr/[Solr]). It also provides various transformers
 to simplify the import process.
 
 [[KnowledgeFinderII-Dataimport-Features]]
@@ -24,15 +26,11 @@ Features
 ** Get file path to similar named file by providing prefix and suffix
 (useful when splitting up in two separate files for metadata and
 content)
-** …
 
-
-
-A list of configuration projects can be found at
-link:KnowledgeFinder-II---Instances[KnowledgeFinder II -
-Instances]
+A list of configuration projects can be found at xref:https://github.com/DLR-SC/KnowledgeFinderCore/wiki#available-pages[KnowledgeFinder II - Instances]
 
 [[KnowledgeFinderII-Dataimport-Documentation]]
+
 Documentation
 ~~~~~~~~~~~~~
 
@@ -42,22 +40,3 @@ Documentation]
 Developer Documentation]
 * link:Dataimport---Administration-Documentation[Dataimport - Administration Documentation]
 * link:Dataimport---Licenses[Dataimport - Licenses]
-
-
-
-
-
-image:attachments/37498756/64192749.png[image,width=500]
-
-[[available-pages]]
-Available Pages:
-~~~~~~~~~~~~~~~~
-
-* link:KnowledgeFinder-II---Dataimport[KnowledgeFinderII - Dataimport]
-** link:Dataimport---Administration-Documentation[Dataimport- Administration Documentation]
-** link:Dataimport---Developer-Documentation[Dataimport- Developer Documentation]
-*** link:Dataimport---Get-started[Dataimport - Getstarted]
-*** link:Dataimport---Schema[Dataimport - Schema]
-*** link:Dataimport---Testing[Dataimport - Testing]
-*** link:Dataimport---Transformer[Dataimport -Transformer]
-** link:Dataimport---User-Documentation[Dataimport -User Documentation]

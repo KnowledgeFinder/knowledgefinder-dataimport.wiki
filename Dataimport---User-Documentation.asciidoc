@@ -1,1 +1,1 @@
-
+Solr is not designed to be used directly by end-users as a public API. have a look at link:https://wiki.apache.org/solr/SolrSecurity[Solr Security]

@@ -1,5 +1,4 @@
 :toc:
-:toclevels: 4
 :toc-placement!:
 toc::[]
 
@@ -10,29 +9,18 @@ DataImportHandler]). In addtion the
 link:KnowledgeFinder-II[KnowledgeFinder II] project
 implements some addtional transformers that can be used.   
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.ArrayToStringTransformer
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.ArrayToStringTransformerarrayToStringTransformer]]
-**de.dlr.knowledgefinderII.dataimport.utils.transformer.ArrayToStringTransformer**[[Dataimport-Transformer-arrayToStringTransformer]]
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Convert an array, found with id "concatArrayFromSource", to a comma
-separated string.
+Convert an array, found with id "concatArrayFromSource", to a comma separated string.
 
 *data-conf.xml*
-
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="keywordsText" concatArrayFromSource="keywords" />
 ----
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.AuthorFormatingTransformer
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.AuthorFormatingTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.AuthorFormatingTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 search for authors in the form \{firstname: String, lastname: String,
 organisation: String} (any part of firstname lastname or organisation
 can be an empty string) possible strings in return value can be
@@ -41,27 +29,22 @@ can be an empty string) possible strings in return value can be
 "lastname (organisation)",...].
 
 *data-conf.xml*
-
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="authors" formatAuthor="true"
                 concatArrayFromSource="authors" />
 ----
 
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.CategoriesSeparatedTransformer
 
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.CategoriesSeparatedTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.CategoriesSeparatedTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-** +
-**Read a json-file which contains the tree-categories structure and
+Read a json-file which contains the tree-categories structure and
 organizes the imported field in separated categories-fields (prefix +
 name-main-category)
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <!-- CategoriesSeparatedTransformer-->
@@ -69,20 +52,15 @@ name-main-category)
 ...
 ----
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.DateIncompleteFormatTransformer
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.DateIncompleteFormatTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.DateIncompleteFormatTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-** +
-**Convert an incomplete string-date (p.e. 2003-12) in the maximal or
+Convert an incomplete string-date (p.e. 2003-12) in the maximal or
 minimal value (Date) posible (parteToDate="start", parseToDate="end").
 The regex expresion has to have the groups "year", "month" and "day".
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <!-- DateIncompleteFormatTransformer-->
@@ -93,32 +71,17 @@ parseToDate="end" regex="^(?&lt;year&gt;\d{4})(\D)?(?&lt;month&gt;\d{2})?(\D)?(?
 ...
 ----
 
-
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.DateToStringTransformer]]
-**de.dlr.knowledgefinderII.dataimport.utils.transformer.Date**ToStringTransformer
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.DateToStringTransformer
 
 Convert a date into a string with the given format
 
-
-
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="publishYear" sourceColName="publishDate" locale="en" datePattern="yyyy"/>
 ----
 
- +
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.DictToStringTransformer
 
-
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.DictToStringTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.DictToStringTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 This transformer takes maps of <String, String> and try to match them to
 the formatting pattern. If a key from the pattern is not contained in
 the keys string representation will be used. The keys are separated by
@@ -126,23 +89,18 @@ the keys string representation will be used. The keys are separated by
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="identifications" formatDictPattern="{id_type}: {id_value}" />
 ----
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.ExcludeValuesTransformer
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.ExcludeValuesTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.ExcludeValuesTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 Ignore the values contained in a list defined in a file
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <!-- ExcludeValuesTransformer -->
@@ -150,13 +108,8 @@ Ignore the values contained in a list defined in a file
 ...
 ----
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 This transformer is able to set an prefix before a string and add or
 replace an file suffix. The field "pathPrefix" have to be present, but
 can be empty. This field will be set in front of the input. If the
@@ -167,37 +120,27 @@ will simply appended to the string.
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="filePath"
                 filePrefix="/some/path"
                 fileSuffix=".pdf" oldFileSuffix=".xml" srcColName="file"/>
 ----
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.FormatingStringTransformer
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.FormatingStringTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.FormatingStringTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 This takes a formatting pattern and match the source value in every
 occurrence of "\{*}".
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="dataFileSize" srcColName="____content.size____" formatStringPattern="{*} MB" />
 ----
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.IntToDateTransformer
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.IntToDateTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.IntToDateTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 If this transformer is enabled for a field, he takes a string for the
 field. If this string represents an integer it will be converted to a
 date, it is expected that the integer gives the date in seconds since
@@ -205,63 +148,45 @@ date, it is expected that the integer gives the date in seconds since
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="____contentcreationdatetime____" convertIntToDate="true" />
 ----
 
-* +
-*
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.SelectLatestDateTransformer
 
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.SelectLatestDateTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.SelectLatestDateTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 Find the latest date from a group of dates. The dates should be java
 date objects. You also should pass your date pattern and locale in the
 form of standard java representation.
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="metadataContentUpdateDateTime" dataTimeSources="creationDate,modificationDate"
                 datePattern="yyyy-MM-dd HH:mm" locale="en" />
 ----
 
 
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.TrimTransformer
 
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.TrimTransformer]]
-*de.dlr.knowledgefinderII.dataimport.utils.transformer.TrimTransformer*
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
- +
 If enabled this transformer removes the spaces from the start and end of
 strings and string arrays.
 
 *data-conf.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="authors" … trim="true" />
 ----
 
 
-
-[[Dataimport-Transformer-de.dlr.knowledgefinderII.dataimport.utils.transformer.URLDecodeTransformer]]
-**de.dlr.knowledgefinderII.dataimport.utils.transformer.**URLDecodeTransformer
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== de.dlr.knowledgefinderII.dataimport.utils.transformer.URLDecodeTransformer
 
 Decode the field content from `application/x-www-form-urlencoded` MIME
 format to a Java string.
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml,theme:,Default;,brush:,xml;,gutter:,false]
 ----
 <field column="fileURL" urlDecode="true"/>
 ----
-
-
-
-
-

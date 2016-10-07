@@ -1,0 +1,4 @@
+=== Used projects
+* This project is  based on Apache Solr licensed under link:http://www.apache.org/licenses/LICENSE[Apache License version 2.0] Project home is at http://lucene.apache.org/.
+* The project currently also includes some bugfixes and features taken from stackoverflow. These are licensed under the CC-BY-SA 3.0
+** in CustomeTikaEntityProcessor: l.153 does not fall under license, just taken one line of code

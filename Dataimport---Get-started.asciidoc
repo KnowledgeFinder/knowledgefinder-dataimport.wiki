@@ -4,7 +4,6 @@ ifdef::env-github[]
 endif::[]
 
 :toc:
-:toclevels: 4
 :toc-placement!:
 
 WARNING: Before starting, please make sure you already set up the general
@@ -22,10 +21,8 @@ Solr 4.10.2] to an appropriate folder in your filesystem.
 run `java -jar start.jar`
 ** Solr intance should be running at http://localhost:8983/solr/
 
-= Checkout, Build, and Deploy[[Dataimport-Getstarted-CheckoutBuildDeploy]]
-
+= Checkout, Build, and Deploy
 == Deploy project
-
 === Clone
 * Clone the repository at https://github.com/KnowledgeFinder/KnowledgeFinderDataimport next to the parent Repository
 * When using eclipse you can import the with the wizard for existing maven projects 

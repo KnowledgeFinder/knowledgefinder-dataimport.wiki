@@ -1,11 +1,13 @@
+ifdef::env-github[]
+:note-caption: :information_source:
+:warning-caption: :warning: 
+:important-caption: :grey_exclamation:   
+endif::[]
 
-*You can find more information about the file schema.xml and how to use
-it in
-http://wiki.apache.org/solr/SchemaXml[http://wiki.apache.org/solr/SchemaXml]*
+NOTE: You can find more information about the file schema.xml and how to use
+it in http://wiki.apache.org/solr/SchemaXml[http://wiki.apache.org/solr/SchemaXml]
 
-[[Dataimport-Schema-Predefiendcommentypes]]
-Predefiend commen types
-~~~~~~~~~~~~~~~~~~~~~~~
+== Predefiend common types
 
 This field types can be used without further configuration in
 KnowledgeFinder II:
@@ -36,21 +38,16 @@ also applies synonyms.
 |ignored |Fields of this type are by default not stored or indexed
 |=======================================================================
 
-Please notice:
-
-* Text highlighting for words matching the search term(s) does not work
+IMPORTANT: Text highlighting for words matching the search term(s) does not work
 with type "string", instead use "text_general".
 
-[[Dataimport-Schema-AddinganattributetotheFull-TextSearch]]
-Adding an attribute to the Full-Text Search
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+== Adding an attribute to the Full-Text Search
 
-In the file solrconfig.xml is defined which field is used by Solr as
-"default field (df)" for searching, in this case "full_text_search".
+The default field used by Solr is defined in the file `solrconfig.xml`. In this case "full_text_search" is used as "default field(df)" for searching
 
 *solrconfig.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml, theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <requestHandler name="/select" class="solr.SearchHandler">
@@ -68,7 +65,7 @@ this field:
 
 *schema.xml*
 
-[source,theme:,Default;,brush:,xml;,gutter:,false]
+[source,xml, theme:,Default;,brush:,xml;,gutter:,false]
 ----
 ...
 <fields>
@@ -79,9 +76,7 @@ this field:
 ...
 ----
 
-Now we have to reload the configuration and regenerate the index (see:
-https://wiki.dlr.de/confluence/display/SC/Solr+Index+-+Getting+started#SolrIndex-Gettingstarted-ImportDatafromSVNRepository[Import
-Data from SVN Repository]).
+Now the configuration has to be reloaded inorder to regenerate the index 
 
-
-
+//Broken link
+//(see: https://wiki.dlr.de/confluence/display/SC/Solr+Index+-+Getting+started#SolrIndex-Gettingstarted-ImportDatafromSVNRepository[Import data from SVN repository]).

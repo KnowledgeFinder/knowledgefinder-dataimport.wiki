@@ -1,82 +1,61 @@
+ifdef::env-github[]
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:warning-caption: :warning: 
+endif::[]
+
 :toc:
-:toclevels: 4
 :toc-placement!:
 toc::[]
-[[Dataimport-Testing-SolrInstanceforTesting]]
-Solr Instance for Testing
--------------------------
+
+== Solr Instance for Testing
 
 For testing the Data Import project there is a "mocked" Solr Server in
 the directory
 `{workspace_loc}/de.dlr.knowledgefinderII.dataimport.utils/src/test-files/solr`
 and a "mocked" Solr Index in the directory
-`{workspace_loc}/de.dlr.knowledgefinderII.dataimport.utils`/src/test-files/solr/collection1.
+`{workspace_loc}/de.dlr.knowledgefinderII.dataimport.utils/src/test-files/solr/collection1`
 
 Using this "mocked" Solr you don´t need a running Solr for testing your
 Transformers, DataImportHandler, ... and all the classes which need a
 Solr instance or a Solr index.
 
-[[Dataimport-Testing-Runningtestwithmaven]]
-Running test with maven
------------------------
+== Running test with maven
 
 * Command line:
 +
+[source, theme:]
+cd ./de.dlr.knowledgefinderII.dataimport.utils/
+mvn clean test`
 
-
-[width="100%",cols="100%",]
-|==================================================
-a|
-`cd` `./de.dlr.knowledgefinderII.dataimport.utils`/
-
-`mvn clean test`
-
-|==================================================
-
-
-+
 If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.
+
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
 `${workspace_loc:/de.dlr.knowledgefinderII.dataimport.utils}`, goal
 `clean test `to test the data import project.
 
-[[Dataimport-Testing-ModifyDataforTesting]]
-Modify Data for Testing
------------------------
-
-
+== Modify Data for Testing
 
 In order to verify if the changes you made are actually working you
 sometimes have to create or modify the metadata of DataFinder, i. e. the
 attributes saved as SVN properties. +
 
-* You check out data and configure your index as described in
-section https://wiki.dlr.de/confluence/display/SC/Solr+Index+-+Getting+started#SolrIndex-Gettingstarted-LocalWorkingCopy[Local
-Working Copy]
-* Then you can modify or add attributes with **`svn propedit`** of the
-svn property **`datafinder:json`**.
-* Build the index anew as described in
-https://wiki.dlr.de/confluence/display/SC/Solr+Index+-+Getting+started#SolrIndex-Gettingstarted-ImportDatafromSVNRepository[Import
-Data from SVN Repository] 
+* You check out data and configure your index
+* Then you can modify or add attributes with `svn propedit` of the
+svn property `datafinder:json`
+* Build the index again
 
-Attention: If you comit the repository, be aware that changes of
+IMPORTANT: If you comit the repository, be aware that changes of
 properties in the SVN repository may have consequences for other
 developers. So first make sure your work does not interfere with others.
 At least when in doubt communicate your planned activities with the
 other developers.
 
-
-
-[[Dataimport-Testing-Gettingtestcoverage]]
-Getting test coverage
----------------------
+== Getting test coverage
 
 You can create coverage reports by executing the maven goal
 "cobertura:cobertura". The reports will be written in the directory
-target/site/cobertura of the project in which you have executed the
+`target/site/cobertura` of the project in which you have executed the
 goal.
-
- +
-

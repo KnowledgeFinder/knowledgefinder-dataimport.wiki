@@ -2,7 +2,7 @@ ifdef::env-github[]
 :note-caption: :information_source:
 endif::[]
 
-NOTE: The complete documentation can be found in the core project: link:https://github.com/DLR-SC/KnowledgeFinderCore/wiki[KnowledgeFinderCore]
+NOTE: The complete documentation can be found in the core project: link:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki[KnowledgeFinderCore]
 
 The knowledgefinder dataimporter is an extension of the solr
 dataimporter. It provides a simple way to extract and import the
@@ -27,7 +27,7 @@ Features
 (useful when splitting up in two separate files for metadata and
 content)
 
-A list of configuration projects can be found at xref:https://github.com/DLR-SC/KnowledgeFinderCore/wiki#available-pages[KnowledgeFinder II - Instances]
+A list of configuration projects can be found at xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder II - Instances]
 
 [[KnowledgeFinderII-Dataimport-Documentation]]
 

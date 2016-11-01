@@ -8,7 +8,7 @@ endif::[]
 
 WARNING: Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites]
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites]
 
 toc::[]
 
@@ -24,17 +24,17 @@ run `java -jar start.jar`
 = Checkout, Build, and Deploy
 == Deploy project
 === Clone
-* Clone the repository at https://github.com/KnowledgeFinder/KnowledgeFinderDataimport next to the parent Repository
+* Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-dataimport next to the parent Repository
 * When using eclipse you can import the with the wizard for existing maven projects 
  
-NOTE: To build the project, another configuration project is needed. In the following the https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/Example-configuration[example project] is used to describe a basic configuration.
+NOTE: To build the project, another configuration project is needed. In the following the https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Example-configuration[example project] is used to describe a basic configuration.
 A list of configuration projects can be found at
-https://github.com/KnowledgeFinder/KnowledgeFinderCore/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II - Instances].
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II - Instances].
 
 The things needed for the example project are already included in the KnowledgeFinder Repository
 
 === Build project
-* Set the property `knowledgefinderII.instance.name` in de.dlr.knowledgefinderII to the name of the configuration project. In this case "example"
+* Set the property `knowledgefinderII.instance.name` in knowledgefinder-core/pom.xml to the name of the configuration project. In this case "example"
 +
 NOTE: Instead of changing the property in the pom file it is also possible to
 add -DknowledgefinderII.instance.name=\{configuration project} to the maven goal
@@ -42,7 +42,7 @@ add -DknowledgefinderII.instance.name=\{configuration project} to the maven goal
 * Command line:
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd ./KnowledgeFinderDataimport/
+cd ./knowledgefinder-dataimport/
 mvn clean install
 ----
 If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g to `-Xmx512m`.
@@ -69,7 +69,7 @@ java -jar {UnzipDirectory}/solr-4.8.1/example/start.jar
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
 cd {UnzipDirectory}\solr-4.8.1\example
-java -jar -Dsolr.solr.home={clone_loc}\KnowledgeFinderDataimport/dataimport.config.example start.jar
+java -jar -Dsolr.solr.home={clone_loc}\knowledgefinder-dataimport/dataimport.config.example start.jar
 ----
 
 To import the documents you have to replace some values in the `data-conf.xml` file of the dataimport configuration. Replace the `baseDir="/path/to/your/workspace"` and `relatedFileUrlPrefix="/path/to/your/workspace"` with your checkout
@@ -85,11 +85,11 @@ location of the metadata files.
         <!-- the order of the transformer is the order in which they are executed. 
             The order of the fields are not important -->
         <entity name="file" processor="FileListEntityProcessor"
-            baseDir="/path/to/your/workspace\KnowledgeFinderDataimport/dataimport.config.example.data\metadata"
+            baseDir="/path/to/your/workspace/knowledgefinder-dataimport/dataimport.config.example.data\metadata"
             fileName=".*xml" rootEntity="false" datasource="null"
             transformer="de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer">
             <field column="filePath"
-                filePrefix="/path/to/your/workspace\KnowledgeFinderDataimport/dataimport.config.example.data\documents"
+                filePrefix="/path/to/your/workspace/knowledgefinder-dataimport/dataimport.config.example.data\documents"
                 fileSuffix=".pdf" oldFileSuffix=".xml" srcColName="file"/>
             <!-- import file content -->
             <entity name="metadataImport" processor="XPathEntityProcessor"

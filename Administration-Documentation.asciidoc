@@ -119,7 +119,7 @@ ExecStop=java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY
 WantedBy=multi-user.target
 ----
 
-=== Example Index automatisation script
+=== Example Index automatisation script for svn
 
 The `CONFIGURATION-NAME` is the name of the maven build, i.e.
 `config.example-1.0.0-SNAPSHOT.tar.gz`

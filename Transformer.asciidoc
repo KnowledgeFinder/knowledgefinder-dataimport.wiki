@@ -2,7 +2,7 @@ Solr contains some standard transformer to modify the data of different
 datasources during the dataimport process (see
 https://wiki.apache.org/solr/DataImportHandler#Transformer[Solr -
 DataImportHandler]). In addtion the
-link:KnowledgeFinder-II[KnowledgeFinder II] project
+link:KnowledgeFinder[KnowledgeFinder] project
 implements some addtional transformers that can be used.   
 
 ==== de.dlr.knowledgefinderII.dataimport.utils.transformer.ArrayToStringTransformer

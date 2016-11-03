@@ -1,7 +1,0 @@
-
-
-* link:Dataimport---Get-started[Dataimport - Get started]
-* link:Dataimport---Schema[Dataimport - Schema]
-* link:Dataimport---Testing[Dataimport - Testing]
-* link:Dataimport---Transformer[Dataimport - Transformer]
-

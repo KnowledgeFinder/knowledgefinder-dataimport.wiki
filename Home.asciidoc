@@ -10,7 +10,7 @@ metadata from SVN repositories into a Solr Index
 (link:http://lucene.apache.org/solr/[Solr]). It also provides various transformers
 to simplify the import process.
 
-[[KnowledgeFinderII-Dataimport-Features]]
+[[KnowledgeFinder-Dataimport-Features]]
 Features
 ~~~~~~~~
 
@@ -27,16 +27,16 @@ Features
 (useful when splitting up in two separate files for metadata and
 content)
 
-A list of configuration projects can be found at xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder II - Instances]
+A list of configuration projects can be found at xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder - Instances]
 
-[[KnowledgeFinderII-Dataimport-Documentation]]
+[[KnowledgeFinder-Dataimport-Documentation]]
 
 Documentation
 ~~~~~~~~~~~~~
 
-* link:Dataimport---User-Documentation[Dataimport - User
+* link:User-Documentation[Dataimport - User
 Documentation]
-* link:Dataimport---Developer-Documentation[Dataimport -
+* link:Developer-Documentation[Dataimport -
 Developer Documentation]
-* link:Dataimport---Administration-Documentation[Dataimport - Administration Documentation]
-* link:Dataimport---Licenses[Dataimport - Licenses]
+* link:Administration-Documentation[Dataimport - Administration Documentation]
+* link:Licenses[Dataimport - Licenses]

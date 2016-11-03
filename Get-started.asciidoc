@@ -8,7 +8,7 @@ endif::[]
 
 WARNING: Before starting, please make sure you already set up the general
 KnowledgeFinder requirements:
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/KnowledgeFinder-II---Prerequisites[KnowledgeFinder II - Prerequisites]
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites]
 
 toc::[]
 
@@ -29,7 +29,7 @@ run `java -jar start.jar`
  
 NOTE: To build the project, another configuration project is needed. In the following the https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Example-configuration[example project] is used to describe a basic configuration.
 A list of configuration projects can be found at
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/KnowledgeFinder-II---Instances[KnowledgeFinder II - Instances].
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
 
 The things needed for the example project are already included in the KnowledgeFinder Repository
 
@@ -49,7 +49,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g to `-X
 
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/KnowledgeFinderII Dataimport}`, goal
+`${workspace_loc:/KnowledgeFinder Dataimport}`, goal
 `clean install` to build the data import project.
 
 == Deploy Solr

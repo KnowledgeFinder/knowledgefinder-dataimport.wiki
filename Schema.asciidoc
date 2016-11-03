@@ -10,7 +10,7 @@ it in http://wiki.apache.org/solr/SchemaXml[http://wiki.apache.org/solr/SchemaXm
 == Predefiend common types
 
 This field types can be used without further configuration in
-KnowledgeFinder II:
+KnowledgeFinder:
 
 [width="100%",cols="50%,50%",options="header",]
 |=======================================================================

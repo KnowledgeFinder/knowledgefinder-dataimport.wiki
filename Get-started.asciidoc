@@ -49,7 +49,7 @@ If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g to `-X
 
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/KnowledgeFinder Dataimport}`, goal
+`${workspace_loc:/knowledgefinder-dataimport}`, goal
 `clean install` to build the data import project.
 
 == Deploy Solr

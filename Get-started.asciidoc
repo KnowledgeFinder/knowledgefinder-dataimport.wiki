@@ -24,7 +24,7 @@ run `java -jar start.jar`
 = Checkout, Build, and Deploy
 == Deploy project
 === Clone
-* Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-dataimport next to the parent Repository
+* Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-dataimport next to the knowledgefinder-core repository
 * When using eclipse you can import the with the wizard for existing maven projects 
  
 NOTE: To build the project, another configuration project is needed. In the following the https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Example-configuration[example project] is used to describe a basic configuration.

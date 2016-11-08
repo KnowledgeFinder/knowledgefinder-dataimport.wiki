@@ -62,13 +62,13 @@ To start Solr do one of the folowing based on the OS:
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-java -jar {UnzipDirectory}/solr-4.8.1/example/start.jar
+java -jar {UnzipDirectory}/solr-4.10.2/example/start.jar
 ----
 * For *Windows*, run Solr with the solr.home.home parameter:
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd {UnzipDirectory}\solr-4.8.1\example
+cd {UnzipDirectory}\solr-4.10.2\example
 java -jar -Dsolr.solr.home={clone_loc}\knowledgefinder-dataimport/dataimport.config.example start.jar
 ----
 

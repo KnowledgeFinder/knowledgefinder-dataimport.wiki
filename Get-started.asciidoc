@@ -37,7 +37,7 @@ The things needed for the example project are already included in the KnowledgeF
 * Set the property `knowledgefinderII.instance.name` in knowledgefinder-core/pom.xml to the name of the configuration project. In this case "example"
 +
 NOTE: Instead of changing the property in the pom file it is also possible to
-add -DknowledgefinderII.instance.name=\{configuration project} to the maven goal
+add -DknowledgefinderII.instance.name={configuration project} to the maven goal
 
 * Command line:
 [source,theme:,Default;,brush:,powershell;,gutter:,false]

@@ -72,7 +72,7 @@ cd {UnzipDirectory}\solr-4.10.2\example
 java -jar -Dsolr.solr.home={clone_loc}\knowledgefinder-dataimport/dataimport.config.example start.jar
 ----
 
-To import the documents you have to replace some values in the `data-conf.xml` of the example dataimport configuration. Replace the `baseDir="/path/to/your/workspace"` in the entity "file" and `filePrefix="/path/to/your/workspace"` in the field "filePath" with your checkout location.
+To import the documents of the example you have to replace some values in the `data-conf.xml` of the example dataimport configuration. Replace the `baseDir="/path/to/your/workspace"` in the entity "file" and `filePrefix="/path/to/your/workspace"` in the field "filePath" with your checkout location.
 
 *data-conf.xml*
 

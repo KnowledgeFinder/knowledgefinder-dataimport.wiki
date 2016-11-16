@@ -5,7 +5,7 @@ DataImportHandler]). In addtion the
 link:KnowledgeFinder[KnowledgeFinder] project
 implements some addtional transformers that can be used.   
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.ArrayToStringTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.ArrayToStringTransformer
 
 Convert an array, found with id "concatArrayFromSource", to a comma separated string.
 
@@ -15,7 +15,7 @@ Convert an array, found with id "concatArrayFromSource", to a comma separated st
 <field column="keywordsText" concatArrayFromSource="keywords" />
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.AuthorFormatingTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.AuthorFormatingTransformer
 
 search for authors in the form \{firstname: String, lastname: String,
 organisation: String} (any part of firstname lastname or organisation
@@ -32,7 +32,7 @@ can be an empty string) possible strings in return value can be
 ----
 
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.CategoriesSeparatedTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.CategoriesSeparatedTransformer
 
 Read a json-file which contains the tree-categories structure and
 organizes the imported field in separated categories-fields (prefix +
@@ -48,7 +48,7 @@ name-main-category)
 ...
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.DateIncompleteFormatTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.DateIncompleteFormatTransformer
 
 Convert an incomplete string-date (p.e. 2003-12) in the maximal or
 minimal value (Date) posible (parteToDate="start", parseToDate="end").
@@ -67,7 +67,7 @@ parseToDate="end" regex="^(?&lt;year&gt;\d{4})(\D)?(?&lt;month&gt;\d{2})?(\D)?(?
 ...
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.DateToStringTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.DateToStringTransformer
 
 Convert a date into a string with the given format
 
@@ -76,7 +76,7 @@ Convert a date into a string with the given format
 <field column="publishYear" sourceColName="publishDate" locale="en" datePattern="yyyy"/>
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.DictToStringTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.DictToStringTransformer
 
 This transformer takes maps of <String, String> and try to match them to
 the formatting pattern. If a key from the pattern is not contained in
@@ -90,7 +90,7 @@ the keys string representation will be used. The keys are separated by
 <field column="identifications" formatDictPattern="{id_type}: {id_value}" />
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.ExcludeValuesTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.ExcludeValuesTransformer
 
 Ignore the values contained in a list defined in a file
 
@@ -104,7 +104,7 @@ Ignore the values contained in a list defined in a file
 ...
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.FilePathTransformer
 
 This transformer is able to set an prefix before a string and add or
 replace an file suffix. The field "pathPrefix" have to be present, but
@@ -123,7 +123,7 @@ will simply appended to the string.
                 fileSuffix=".pdf" oldFileSuffix=".xml" srcColName="file"/>
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.FormatingStringTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.FormatingStringTransformer
 
 This takes a formatting pattern and match the source value in every
 occurrence of "\{*}".
@@ -135,7 +135,7 @@ occurrence of "\{*}".
 <field column="dataFileSize" srcColName="____content.size____" formatStringPattern="{*} MB" />
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.IntToDateTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.IntToDateTransformer
 
 If this transformer is enabled for a field, he takes a string for the
 field. If this string represents an integer it will be converted to a
@@ -149,7 +149,7 @@ date, it is expected that the integer gives the date in seconds since
 <field column="____contentcreationdatetime____" convertIntToDate="true" />
 ----
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.SelectLatestDateTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.SelectLatestDateTransformer
 
 Find the latest date from a group of dates. The dates should be java
 date objects. You also should pass your date pattern and locale in the
@@ -164,7 +164,7 @@ form of standard java representation.
 ----
 
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.TrimTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.TrimTransformer
 
 If enabled this transformer removes the spaces from the start and end of
 strings and string arrays.
@@ -177,7 +177,7 @@ strings and string arrays.
 ----
 
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.URLDecodeTransformer
+==== knowledgefinder-dataimport/dataimport.utils.transformer.URLDecodeTransformer
 
 Decode the field content from `application/x-www-form-urlencoded` MIME
 format to a Java string.

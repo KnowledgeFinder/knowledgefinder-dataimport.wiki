@@ -12,9 +12,9 @@ toc::[]
 
 For testing the Data Import project there is a "mocked" Solr Server in
 the directory
-`{workspace_loc}/knowledgefinder-dataimport.dataimport.utils/src/test-files/solr`
+`{workspace_loc}/knowledgefinder-dataimport/dataimport.utils/src/test-files/solr`
 and a "mocked" Solr Index in the directory
-`{workspace_loc}/knowledgefinder-dataimport.dataimport.utils/src/test-files/solr/collection1`
+`{workspace_loc}/knowledgefinder-dataimport/dataimport.utils/src/test-files/solr/collection1`
 
 Using this "mocked" Solr you don´t need a running Solr for testing your
 Transformers, DataImportHandler, ... and all the classes which need a
@@ -25,7 +25,7 @@ Solr instance or a Solr index.
 * Command line:
 +
 [source, theme:]
-cd ./knowledgefinder-dataimport.dataimport.utils/
+cd ./knowledgefinder-dataimport/dataimport.utils/
 mvn clean test`
 
 If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
@@ -33,7 +33,7 @@ g. to `-Xmx512m`.
 
 * Eclipse: 
 ** Add new Maven Run Configuration with base directory
-`${workspace_loc:/knowledgefinder-dataimport.dataimport.utils}`, goal
+`${workspace_loc:/knowledgefinder-dataimport/dataimport.utils}`, goal
 `clean test `to test the data import project.
 
 == Modify Data for Testing

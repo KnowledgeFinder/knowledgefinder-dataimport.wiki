@@ -12,9 +12,9 @@ toc::[]
 
 For testing the Data Import project there is a "mocked" Solr Server in
 the directory
-`{workspace_loc}/de.dlr.knowledgefinderII.dataimport.utils/src/test-files/solr`
+`{workspace_loc}/knowledgefinder-dataimport.dataimport.utils/src/test-files/solr`
 and a "mocked" Solr Index in the directory
-`{workspace_loc}/de.dlr.knowledgefinderII.dataimport.utils/src/test-files/solr/collection1`
+`{workspace_loc}/knowledgefinder-dataimport.dataimport.utils/src/test-files/solr/collection1`
 
 Using this "mocked" Solr you don´t need a running Solr for testing your
 Transformers, DataImportHandler, ... and all the classes which need a

@@ -27,11 +27,9 @@ run `java -jar start.jar`
 * Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-dataimport next to the knowledgefinder-core repository
 * When using eclipse you can import the with the wizard for existing maven projects 
  
-NOTE: To build the project, another configuration project is needed. In the following the https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Example-configuration[example project] is used to describe a basic configuration.
+NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
 A list of configuration projects can be found at
 https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
-
-The things needed for the example project are already included in the KnowledgeFinder Repository
 
 === Build project
 * Set the property `knowledgefinderII.instance.name` in knowledgefinder-core/pom.xml to the name of the configuration project. In this case "example"
@@ -69,37 +67,15 @@ java -jar {UnzipDirectory}/solr-4.10.2/example/start.jar
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
 cd {UnzipDirectory}\solr-4.10.2\example
-java -jar -Dsolr.solr.home={clone_loc}\knowledgefinder-dataimport/dataimport.config.example start.jar
+java -jar -Dsolr.solr.home={configuration_project_home}\dataimport-config start.jar
 ----
 
-To import the documents of the example you have to replace some values in the `data-conf.xml` of the example dataimport configuration. Replace the `baseDir="/path/to/your/workspace"` in the entity "file" and `filePrefix="/path/to/your/workspace"` in the field "filePath" with your checkout location.
+To import the documents of the example you have to replace some values in the `data-conf.xml` of the example dataimport configuration. See https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#use-this-project[KnowledgeFinder example configuration] for details.
 
-*data-conf.xml*
-
-[source,xml,theme:,Default;,brush:;,gutter:,false]
-----
-<dataSource type="FileDataSource" />
-    <document>
-        <!-- the same transformers need to be defined for all entities -->
-        <!-- the order of the transformer is the order in which they are executed. 
-            The order of the fields are not important -->
-        <entity name="file" processor="FileListEntityProcessor"
-            baseDir="/path/to/your/workspace/knowledgefinder-dataimport/dataimport.config.example.data\metadata"
-            fileName=".*xml" rootEntity="false" datasource="null"
-            transformer="de.dlr.knowledgefinderII.dataimport.utils.transformer.FilePathTransformer">
-            <field column="filePath"
-                filePrefix="/path/to/your/workspace/knowledgefinder-dataimport/dataimport.config.example.data\documents"
-                fileSuffix=".pdf" oldFileSuffix=".xml" srcColName="file"/>
-            <!-- import file content -->
-            <entity name="metadataImport" processor="XPathEntityProcessor"
-                forEach="/documents/document" url="${file.fileAbsolutePath}"
-----
-
-Now you can start the dataimport in your solr instance.
 
 The instance should be running at http://localhost:8983/solr/ with the example Index at http://localhost:8983/solr/#/example.
 
-Before you can use the index you have to populate them. To populate, follow the steps given:
+Before you can use the index you have to populate it. To populate, follow the steps given:
 
 . On the solr site select the desired core from the Core Selector on the left side.
 . Go to the Dataimport view and press "Execute".

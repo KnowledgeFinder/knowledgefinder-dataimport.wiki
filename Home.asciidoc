@@ -27,7 +27,7 @@ Features
 (useful when splitting up in two separate files for metadata and
 content)
 
-A list of configuration projects can be found at xref:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki#available-pages[KnowledgeFinder - Instances]
+A list of configuration projects can be found at https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances]
 
 [[KnowledgeFinder-Dataimport-Documentation]]
 

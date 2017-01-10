@@ -1,4 +1,5 @@
-* link:Get-started[Get started]
+* link:Setup[Setup]
+* link:Build[Build]
 * link:Schema[Schema]
 * link:Testing[Testing]
 * link:Transformer[Transformer]

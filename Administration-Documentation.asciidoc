@@ -95,6 +95,17 @@ exit 0
 
 === Example for systemd
 
+Adapt the following service configuration to your system and save it under /etc/systemd/system/solr.service.
+
+You can activate the script with
+----
+systemctl enable solr.service
+----
+and after that start, stop etc it with 
+----
+systemctl status | start | stop solr.service
+----
+
 *systemd service file*
 
 [source,bash,theme:,Default;,brush:,bash;,gutter:,false]

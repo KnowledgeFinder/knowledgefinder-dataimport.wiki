@@ -1,5 +1,5 @@
 * link:Setup[Setup]
-* link:Build[Build]
+* link:Build-Project[Build Project]
 * link:Schema[Schema]
 * link:Testing[Testing]
 * link:Transformer[Transformer]

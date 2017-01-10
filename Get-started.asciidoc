@@ -70,12 +70,13 @@ cd {UnzipDirectory}\solr-4.10.2\example
 java -jar -Dsolr.solr.home={configuration_project_home}\dataimport-config start.jar
 ----
 
-To import the documents of the example you have to replace some values in the `data-conf.xml` of the example dataimport configuration. See https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#use-this-project[KnowledgeFinder example configuration] for details.
-
-
 The instance should be running at http://localhost:8983/solr/ with the example Index at http://localhost:8983/solr/#/example.
 
-Before you can use the index you have to populate it. To populate, follow the steps given:
+=== Import Documents
+
+To import the documents of the example you have to replace some values in the `data-conf.xml` of the example dataimport configuration. See https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#use-this-project[KnowledgeFinder example configuration] for details.
+
+To populate the index, follow the given steps:
 
 . On the solr site select the desired core from the Core Selector on the left side.
 . Go to the Dataimport view and press "Execute".

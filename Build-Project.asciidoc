@@ -1,0 +1,36 @@
+ifdef::env-github[]
+:note-caption: :information_source:
+:warning-caption: :warning: 
+endif::[]
+
+Here you find the instructions on how to build the knowledgefinder-dataimport project.
+
+WARNING: Before starting, please make sure you already set up the requirements:
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[general prerequisites] and [dataimport prerequisites]
+
+== Clone
+* Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-dataimport next to the knowledgefinder-core repository
+* When using eclipse you can import the with the wizard for existing maven projects 
+ 
+NOTE: To build the project, another configuration project is needed, e.g. the https://github.com/KnowledgeFinder/knowledgefinder-config-example[KnowledgeFinder example configuration]. In the following the example configuration project is used to illustrate the set up. 
+A list of configuration projects can be found at
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Instances[KnowledgeFinder - Instances].
+
+== Build
+* Set the property `knowledgefinderII.instance.name` in knowledgefinder-core/pom.xml to the name of the configuration project. In this case "example"
++
+NOTE: Instead of changing the property in the pom file it is also possible to
+add -DknowledgefinderII.instance.name={configuration project} to the maven goal
+
+* Command line:
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd ./knowledgefinder-dataimport/
+mvn clean install
+----
+If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.g to `-Xmx512m`.
+
+* Eclipse: 
+** Add new Maven Run Configuration with base directory
+`${workspace_loc:/knowledgefinder-dataimport}`, goal
+`clean install` to build the data import project.

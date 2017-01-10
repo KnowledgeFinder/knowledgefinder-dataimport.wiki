@@ -1,0 +1,70 @@
+ifdef::env-github[]
+:note-caption: :information_source:
+:warning-caption: :warning: 
+endif::[]
+
+:toc:
+:toc-placement!:
+
+WARNING: Before starting, please make sure you already set up the general
+KnowledgeFinder requirements:
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[KnowledgeFinder - Prerequisites]
+
+toc::[]
+
+= Install the prerequisites
+== Apache Solr 4.10.2
+* Download and unzip http://archive.apache.org/dist/lucene/solr/[Apache
+Solr 4.10.2] to an appropriate folder in your filesystem.
+* Test if it runs:
+** change to the directory `\{UnzipDirectory}/solr-4.10.2/example` and
+run `java -jar start.jar`
+** Solr intance should be running at http://localhost:8983/solr/
+
+= Prepare Solr
+== Setup solr index folder
+
+The solr index folder contains the solr configuration and the index. 
+
+There are two options to setup the solr index folder:
+
+* Build the knowledgefinder-dataimport project together with a configuration project (for instructions see link:Build-Project[here]). In this case your solr home is the dataimport-config folder of you configuration project.
+* Copy the tar.gz of a compiled knowledgefinder-dataimport project to an appropriate folder in your filesystem and unzip it. The unziped folder is now you solr index folder.
+
+== Start Solr
+
+To start Solr manually do one of the folowing based on the OS:
+
+* For *Linux*, set up `SOLR_HOME` pointing to the Solr Index folder and run Solr:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+java -jar {UnzipDirectory}/solr-4.10.2/example/start.jar
+----
+* For *Windows*, run Solr with the solr.home.home parameter:
++
+[source,theme:,Default;,brush:,powershell;,gutter:,false]
+----
+cd {UnzipDirectory}\solr-4.10.2\example
+java -jar -Dsolr.solr.home={path_to_solr_index_folder} start.jar
+----
+
+The instance should be running at http://localhost:8983/solr/ with the example Index at http://localhost:8983/solr/#/example.
+
+Under Linux it is also possible to create a service to start and stop solr. See link:Administration-Documentation#service-configuration-scripts for details.
+
+= Index Documents
+
+== Prepare Indexing
+
+To import the documents of the example you have to replace some values in the `data-conf.xml` of the example dataimport configuration. See https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki#use-this-project[KnowledgeFinder example configuration] for details.
+
+== Indexing
+
+Indexing via the solr admin webpage:
+. On the solr admin page select the desired core from the Core Selector on the left side.
+. Go to the Dataimport view and press "Execute".
+. The bash where Solr is running should now display the process of the data import.
+. Wait till the import process finished.
+
+link:Administration-Documentation#example-index-automatisation-script[Here] you can find an example script to automate the indexing process under linunx.

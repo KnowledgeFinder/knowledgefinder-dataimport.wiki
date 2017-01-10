@@ -11,27 +11,12 @@ These instructions help to install the KnowledgeFinder - Dataimporter on a serve
 
 === Install instructions
 
-. install solr + 
-copy the solr zip to /opt and unzip it
-. configure solr +
-copy the tar.gz compiled by the dataimport project to /srv/PROJECT_NAME/solrIndex and unzip it
-. change the config values to your needs (should be described in the configuration project) +
- see https://github.com/KnowledgeFinder/knowledgefinder-config-example/wiki[Example configuration]
-. create a service configuration to start and stop solr +
- by adapting the the example service configuration to your system and save it under /etc/init.d/solr the service can than be started or stoped with /etc/init.d/solr start
-(or stop) :exclamation: maybe the user rights needs to be adapted: e.g. with chmod +x
-/etc/init.d/solr
-. start solr to verify that solr is started call http://SERVER_NAME:8983/solr
-. index data +
- either by using the solr webinterface +
- or automate the indexing process by creating an automatisation script (see
-below) in /srv/PROJECT_NAME/bin and calling it with a cron jop
+See link:Setup[Setup] for the install instructions.
 
 === Install in a Servlet Container
 NOTE: How to install Solr in differents servlet containers is detailed
 described in the online documentation of Apache Solr
 (http://wiki.apache.org/solr/SolrInstall)
-
 
 === Security
 
@@ -53,7 +38,16 @@ open internet, it is highly recommended to use a proxy, such as
 https://github.com/evolvingweb/ajax-solr/wiki/Solr-proxies[one of
 these].
 
-=== Example of Service configuration for Debian machines
+== Service Configuration Scripts
+
+=== Example for init.d
+
+Adapt the following service configuration to your system and save it under /etc/init.d/solr.
+
+It is possible that the user rights needs to be adapted. E.g. with:
+----
+chmod +x /etc/init.d/solr
+----
 
 */etc/init.d/solr*
 
@@ -99,28 +93,34 @@ esac
 exit 0
 ----
 
-*systemd service file(untested)*
+=== Example for systemd
+
+*systemd service file*
 
 [source,bash,theme:,Default;,brush:,bash;,gutter:,false]
 ----
-Environment="JAVA_HOME=/path/to/java"
-Environment="SOLR_HOME=/svr/PROJECT_NAME/solrIndex/UNZIPED_SOLR_CONFIG_FOLDER"
-Environment="JETTY_HOME=/path/to/solr/example/"
-Environment="STOP_PORT=8079"
-Environment="STOP_KEY=keyStopSolr"
-
 [Unit]
-Description=Starts and stops the Solr with Jetty daemon.
-PIDFile=/var/run/solr.pid
+Description=Description=Starts and stops the Solr with Jetty daemon.
+After=network.target
 
 [Service]
-ExecStart=java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar &
-ExecStop=java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar --stop
+Type=simple
+Environment="JAVA_HOME=/usr/lib/jvm/java-8-oracle"
+Environment="SOLR_HOME=/srv/TEST/solrIndex/UNZIPED_SOLR_CONFIG_FOLDER"
+WorkingDirectory=/opt/solr-4.10.2/example
+ExecStart=/usr/bin/java -jar  -Dsolr.solr.home=${SOLR_HOME} -Djetty.host=127.0.0.1 start.jar
+ExecStop=/usr/bin/java -jar   -Dsolr.solr.home=${SOLR_HOME} -Djetty.host=127.0.0.1 start.jar --stop
+User=solr
+Group=solr
+
 [Install]
 WantedBy=multi-user.target
+Alias=solr.service
 ----
 
-=== Example Index automatisation script for svn
+== Example Index Automatisation Script 
+
+=== Data from SVN
 
 The `CONFIGURATION-NAME` is the name of the maven build, i.e.
 `config.example-1.0.0-SNAPSHOT.tar.gz`

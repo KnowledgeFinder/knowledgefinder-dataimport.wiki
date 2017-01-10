@@ -23,8 +23,9 @@ copy the tar.gz compiled by the dataimport project to /srv/PROJECT_NAME/solrInde
 /etc/init.d/solr
 . start solr to verify that solr is started call http://SERVER_NAME:8983/solr
 . index data +
- by using the solr webinterface to automate the indexing process, create an automatisation script (see
-below) in /srv/PROJECT_NAME/bin and call it with a cron jop
+ either by using the solr webinterface +
+ or automate the indexing process by creating an automatisation script (see
+below) in /srv/PROJECT_NAME/bin and calling it with a cron jop
 
 === Install in a Servlet Container
 NOTE: How to install Solr in differents servlet containers is detailed

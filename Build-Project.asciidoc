@@ -6,7 +6,7 @@ endif::[]
 Here you find the instructions on how to build the knowledgefinder-dataimport project.
 
 WARNING: Before starting, please make sure you already set up the requirements:
-https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[general prerequisites] and [dataimport prerequisites]
+https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[general prerequisites] and link:Setup#install-the-prerequisites[dataimport prerequisites]
 
 == Clone
 * Clone the repository at https://github.com/KnowledgeFinder/knowledgefinder-dataimport next to the knowledgefinder-core repository

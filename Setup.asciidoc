@@ -51,7 +51,7 @@ java -jar -Dsolr.solr.home={path_to_solr_index_folder} start.jar
 
 The instance should be running at http://localhost:8983/solr/ with the example Index at http://localhost:8983/solr/#/example.
 
-Under Linux it is also possible to create a service to start and stop solr. See link:Administration-Documentation#service-configuration-scripts for details.
+Under Linux it is also possible to create a service to start and stop solr. See link:Administration-Documentation#service-configuration-scripts[Administration Documentation] for details.
 
 = Index Documents
 

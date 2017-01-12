@@ -67,4 +67,4 @@ Indexing via the solr admin webpage:
 . The bash where Solr is running should now display the process of the data import.
 . Wait till the import process finished.
 
-link:Administration-Documentation#example-index-automatisation-script[Here] you can find an example script to automate the indexing process under linunx.
+link:Administration-Documentation#example-index-automatisation-script[Here] you can find an example script to automate the indexing process under linux.

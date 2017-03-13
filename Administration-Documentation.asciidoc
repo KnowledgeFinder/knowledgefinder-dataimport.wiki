@@ -116,7 +116,6 @@ After=network.target
 
 [Service]
 Type=simple
-Environment="JAVA_HOME=/usr/lib/jvm/java-8-oracle"
 Environment="SOLR_HOME=/srv/TEST/solrIndex/UNZIPED_SOLR_CONFIG_FOLDER"
 WorkingDirectory=/opt/solr-4.10.2/example
 ExecStart=/usr/bin/java -jar  -Dsolr.solr.home=${SOLR_HOME} -Djetty.host=127.0.0.1 start.jar

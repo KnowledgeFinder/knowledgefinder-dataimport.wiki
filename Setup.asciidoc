@@ -62,9 +62,10 @@ To import the documents of the example you have to replace some values in the `d
 == Indexing
 
 Indexing via the solr admin webpage:
-. On the solr admin page select the desired core from the Core Selector on the left side.
-. Go to the Dataimport view and press "Execute".
-. The bash where Solr is running should now display the process of the data import.
-. Wait till the import process finished.
 
-link:Administration-Documentation#example-index-automatisation-script[Here] you can find an example script to automate the indexing process under linux.
+* On the solr admin page select the desired core from the Core Selector on the left side.
+* Go to the Dataimport view and press "Execute".
+* The bash where Solr is running should now display the process of the data import.
+* Wait till the import process finished.
+
+In the link:Administration-Documentation#example-index-automatisation-script[Administration Documentation] you can find an example script to automate the indexing process under linux.

@@ -1,6 +1,11 @@
+== Getting started
+
 * link:Setup[Setup]
 * link:Build-Project[Build Project]
-* link:Schema[Schema]
-* link:Testing[Testing]
+
+== Development
+
+* link:Schema[Solr Schema Configuration]
 * link:Transformer[Transformer]
+* link:Testing[Testing]
 

@@ -13,11 +13,6 @@ These instructions help to install the KnowledgeFinder - Dataimporter on a serve
 
 See link:Setup[Setup] for the install instructions.
 
-=== Install in a Servlet Container
-NOTE: How to install Solr in differents servlet containers is detailed
-described in the online documentation of Apache Solr
-(http://wiki.apache.org/solr/SolrInstall)
-
 === Security
 
 WARNING: https://wiki.apache.org/solr/SolrSecurity +
@@ -38,59 +33,27 @@ open internet, it is highly recommended to use a proxy, such as
 https://github.com/evolvingweb/ajax-solr/wiki/Solr-proxies[one of
 these].
 
-== Service Configuration Scripts
+== Service Configuration
 
-=== Example for init.d
+=== init.d
 
-Adapt the following service configuration to your system and save it under /etc/init.d/solr.
+Solr is shipped with an init.d service installation script.
 
-It is possible that the user rights needs to be adapted. E.g. with:
+NOTE: For further options and explanations see http://wiki.apache.org/solr/SolrInstall[Taking Solr to Production] from the Apache Solr online documentation
+
+Extract install_solr_service.sh from the solr distribution archive (in this case solr-7.0.0.tgz) and run it:
+
 ----
-chmod +x /etc/init.d/solr
+tar xzf solr-7.0.0.tgz solr-7.0.0/bin/install_solr_service.sh --strip-components=2
+sudo bash ./install_solr_service.sh solr-7.0.0.tgz -d /path/to/UNZIPED_SOLR_INDEX_FOLDER/PROJECT_NAME -n
 ----
 
-*/etc/init.d/solr*
+This script will automatically extract the distribution archive to opt/.
 
-[source,bash,theme:,Default;,brush:,bash;,gutter:,false]
+You can use the installed service with:
+
 ----
-#!/bin/bash
-#startup script for the Solr server
-#
-# description: Starts and stops the Solr with Jetty daemon.
-# processname: solr (java)
-# pidfile: /var/run/solr.pid
-
-JAVA_7_HOME=/path/to/java
-SOLR_HOME=/svr/PROJECT_NAME/solrIndex/UNZIPED_SOLR_CONFIG_FOLDER
-JETTY_HOME=/path/to/solr/example/
-STOP_PORT=8079
-STOP_KEY=keyStopSolr
-
-case $1
-in
-
-start)
-export JAVA_HOME=$JAVA_7_HOME
-java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar &
-;;
-
-stop)
-export JAVA_HOME=$JAVA_7_HOME
-java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar --stop
-;;
-
-restart)
-export JAVA_HOME=$JAVA_7_HOME
-java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar --stop
-java -jar -Dsolr.solr.home=$SOLR_HOME -DSTOP.PORT=$STOP_PORT -DSTOP.KEY=$STOP_KEY -Djetty.home=$JETTY_HOME $JETTY_HOME/start.jar &
-;;
-
-*)
-echo "Usage: /etc/init.d/solr start|stop|restart"
-;;
-
-esac
-exit 0
+sudo service solr status | start | stop | restart
 ----
 
 === Example for systemd
@@ -99,11 +62,11 @@ Adapt the following service configuration to your system and save it under /etc/
 
 You can activate the script with
 ----
-systemctl enable solr.service
+systemctl enable solr
 ----
 and after that start, stop etc it with 
 ----
-systemctl status | start | stop solr.service
+systemctl status | start | stop solr
 ----
 
 *systemd service file*
@@ -111,21 +74,19 @@ systemctl status | start | stop solr.service
 [source,bash,theme:,Default;,brush:,bash;,gutter:,false]
 ----
 [Unit]
-Description=Description=Starts and stops the Solr with Jetty daemon.
+Description=Description=Starts and stops the Solr.
 After=network.target
 
 [Service]
-Type=simple
-Environment="SOLR_HOME=/srv/TEST/solrIndex/UNZIPED_SOLR_CONFIG_FOLDER"
-WorkingDirectory=/opt/solr-4.10.2/example
-ExecStart=/usr/bin/java -jar  -Dsolr.solr.home=${SOLR_HOME} -Djetty.host=127.0.0.1 start.jar
-ExecStop=/usr/bin/java -jar   -Dsolr.solr.home=${SOLR_HOME} -Djetty.host=127.0.0.1 start.jar --stop
+Environment="SOLR_HOME=/PATH/TO/SOLR.XML"
+ExecStart=/opt/solr/bin/solr start -s ${SOLR_HOME} -p 8983
+ExecStop=/opt/solr/bin/solr stop -p 8983
 User=solr
 Group=solr
+RemainAfterExit=yes
 
 [Install]
 WantedBy=multi-user.target
-Alias=solr.service
 ----
 
 == Example Index Automatisation Script 

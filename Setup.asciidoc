@@ -13,13 +13,10 @@ https://github.com/KnowledgeFinder/knowledgefinder-core/wiki/Prerequisites[Knowl
 toc::[]
 
 = Install the prerequisites
-== Apache Solr 4.10.2
-* Download and unzip http://archive.apache.org/dist/lucene/solr/[Apache
-Solr 4.10.2] to an appropriate folder in your filesystem.
-* Test if it runs:
-** change to the directory `\{UnzipDirectory}/solr-4.10.2/example` and
-run `java -jar start.jar`
-** Solr intance should be running at http://localhost:8983/solr/
+== Apache Solr 7
+* Download the latest release of http://archive.apache.org/dist/lucene/solr/[Apache
+Solr 7]
+* unzip it to an appropriate folder in your filesystem. Or use the install_solr_service.sh (see link:Administration-Documentation#service-configuration-scripts[Administration Documentation])
 
 = Prepare Solr
 == Setup solr index folder
@@ -28,25 +25,26 @@ The solr index folder contains the solr configuration and the index.
 
 There are two options to setup the solr index folder:
 
-* Build the knowledgefinder-dataimport project together with a configuration project (for instructions see link:Build-Project[here]). In this case your solr home is the dataimport-config folder of you configuration project.
-* Copy the tar.gz of a compiled knowledgefinder-dataimport project to an appropriate folder in your filesystem and unzip it. The unziped folder is now you solr index folder.
+* Build the knowledgefinder-dataimport project together with a configuration project (for instructions see link:Build-Project[here]). In this case your solr home is the solr-config folder in the dataimport-config folder of you configuration project.
+* Copy the tar.gz of a compiled knowledgefinder-dataimport project to an appropriate folder in your filesystem (e.g. srv/PROJECTNAME/solr) and unzip it. The unziped folder is now you solr index folder.
 
 == Start Solr
 
 To start Solr manually do one of the folowing based on the OS:
 
-* For *Linux*, set up `SOLR_HOME` pointing to the Solr Index folder and run Solr:
+* For *Linux*:
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-java -jar {UnzipDirectory}/solr-4.10.2/example/start.jar
+cd {UnzipDirectory}\solr-7.x.x
+bin/solr start -s {path_to_solr_index_folder}
 ----
-* For *Windows*, run Solr with the solr.home.home parameter:
+* For *Windows*:
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
-cd {UnzipDirectory}\solr-4.10.2\example
-java -jar -Dsolr.solr.home={path_to_solr_index_folder} start.jar
+cd {UnzipDirectory}\solr-7.x.x
+bin\solr.cmd start -s {path_to_solr_index_folder}
 ----
 
 The instance should be running at http://localhost:8983/solr/ with the example Index at http://localhost:8983/solr/#/example.

@@ -5,7 +5,6 @@
 
 == Development
 
-* link:Schema[Solr Schema Configuration]
 * link:Transformer[Transformer]
 * link:Testing[Testing]
 

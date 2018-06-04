@@ -4,8 +4,7 @@ endif::[]
 
 NOTE: The complete documentation can be found in the core project: link:https://github.com/KnowledgeFinder/knowledgefinder-core/wiki[KnowledgeFinderCore]
 
-The knowledgefinder dataimporter is an extension of the solr
-dataimporter. It provides a simple way to extract and import the
+The knowledgefinder dataimporter provides extentions for Solr. It contains a simple way to extract and import the
 metadata from SVN repositories into a Solr Index
 (link:http://lucene.apache.org/solr/[Solr]). It also provides various transformers
 to simplify the import process.

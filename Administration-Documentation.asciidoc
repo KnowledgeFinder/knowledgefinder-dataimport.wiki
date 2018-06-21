@@ -1,6 +1,6 @@
 ifdef::env-github[]
 :note-caption: :information_source:
-:warning-caption: :warning: 
+:warning-caption: :warning:
 endif::[]
 
 :toc:
@@ -15,7 +15,7 @@ See link:Setup[Setup] for the install instructions.
 
 === Security
 
-WARNING: https://wiki.apache.org/solr/SolrSecurity +
+WARNING: https://lucene.apache.org/solr/guide/7_3/securing-solr.html[Solr Security] +
 First and foremost, Solr does not concern itself with security either at
 the document level or the communication level. It is strongly
 recommended that the application server containing Solr be firewalled
@@ -39,7 +39,7 @@ these].
 
 Solr is shipped with an init.d service installation script.
 
-NOTE: For further options and explanations see http://wiki.apache.org/solr/SolrInstall[Taking Solr to Production] from the Apache Solr online documentation
+NOTE: For further options and explanations see https://lucene.apache.org/solr/guide/7_3/taking-solr-to-production.html[Taking Solr to Production] from the Apache Solr online documentation
 
 Extract install_solr_service.sh from the solr distribution archive (in this case solr-7.0.0.tgz) and run it:
 
@@ -64,7 +64,7 @@ You can activate the script with
 ----
 systemctl enable solr
 ----
-and after that start, stop etc it with 
+and after that start, stop etc it with
 ----
 systemctl status | start | stop solr
 ----
@@ -89,7 +89,7 @@ RemainAfterExit=yes
 WantedBy=multi-user.target
 ----
 
-== Example Index Automatisation Script 
+== Example Index Automatisation Script
 
 === Data from SVN
 
@@ -130,7 +130,7 @@ LOCAL_REV=`svn info $LOCAL_REPO | grep '^Revision:' | awk '{print $2}'`
 
     # update data
     #log "Updating SVN";
-    #svn update --username $USER_REPO --password $PASSW_REPO $LOCAL_REPO --no-auth-cache; 
+    #svn update --username $USER_REPO --password $PASSW_REPO $LOCAL_REPO --no-auth-cache;
     #check "ERROR: SVN update failed";
 
     # archive current index
@@ -143,7 +143,7 @@ LOCAL_REV=`svn info $LOCAL_REPO | grep '^Revision:' | awk '{print $2}'`
         do
             find $BACKUP -inum "$inode" -exec rm -rf {} \;
         done
-    
+
     # build new index
     log "Building new index";
     curl http://localhost:8983/solr/PROJECT_NAME/dataimport?command=full-import

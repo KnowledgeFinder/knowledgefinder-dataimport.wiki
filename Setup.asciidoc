@@ -1,6 +1,6 @@
 ifdef::env-github[]
 :note-caption: :information_source:
-:warning-caption: :warning: 
+:warning-caption: :warning:
 endif::[]
 
 :toc:
@@ -21,11 +21,11 @@ Solr 7]
 = Prepare Solr
 == Setup solr index folder
 
-The solr index folder contains the solr configuration and the index. 
+The solr index folder contains the solr configuration and the index.
 
 There are two options to setup the solr index folder:
 
-* Build the knowledgefinder-dataimport project together with a configuration project (for instructions see link:Build-Project[here]). In this case your solr home is the solr-config folder in the dataimport-config folder of you configuration project.
+* Build the knowledgefinder-dataimport project together with a configuration project (for instructions see link:Build-Project[here]). In this case your solr home is the `solr-config` folder in your configuration project.
 * Copy the tar.gz of a compiled knowledgefinder-dataimport project to an appropriate folder in your filesystem (e.g. srv/PROJECTNAME/solr) and unzip it. The unziped folder is now you solr index folder.
 
 == Start Solr
@@ -46,6 +46,7 @@ bin/solr start -s {path_to_solr_index_folder}
 cd {UnzipDirectory}\solr-7.x.x
 bin\solr.cmd start -s {path_to_solr_index_folder}
 ----
+WARNING: It is recommended to use command prompt in Windows OS, rather than cygwin or other bash shells.
 
 The instance should be running at http://localhost:8983/solr/ with the example Index at http://localhost:8983/solr/#/example.
 

@@ -1,11 +1,10 @@
 Solr contains some standard transformer to modify the data of different
 datasources during the dataimport process (see
-https://wiki.apache.org/solr/DataImportHandler#Transformer[Solr -
-DataImportHandler]). In addtion the
+https://lucene.apache.org/solr/guide/7_3/uploading-structured-data-store-data-with-the-data-import-handler.html[Transformers]). In addition, the
 link:KnowledgeFinder[KnowledgeFinder] project
-implements some addtional transformers that can be used.   
+implements some additional transformers that can be used.   
 
-==== de.dlr.knowledgefinderII.dataimport.utils.transformer.ArrayToStringTransformer
+==== de.dlr.knowledgefinder.dataimport.utils.transformer.ArrayToStringTransformer
 
 Convert an array, found with id "concatArrayFromSource", to a comma separated string.
 
@@ -60,10 +59,10 @@ The regex expresion has to have the groups "year", "month" and "day".
 ----
 ...
 <!-- DateIncompleteFormatTransformer-->
-<field column="startTimePeriodOfDataCollection" sourceColName="startCollection" 
+<field column="startTimePeriodOfDataCollection" sourceColName="startCollection"
 parseToDate="start" regex="^(?&lt;year&gt;\d{4})(\D)?(?&lt;month&gt;\d{2})?(\D)?(?&lt;day&gt;\d{2})?$"/>
-<field column="endTimePeriodOfDataCollection" sourceColName="endCollection" 
-parseToDate="end" regex="^(?&lt;year&gt;\d{4})(\D)?(?&lt;month&gt;\d{2})?(\D)?(?&lt;day&gt;\d{2})?$"/> 
+<field column="endTimePeriodOfDataCollection" sourceColName="endCollection"
+parseToDate="end" regex="^(?&lt;year&gt;\d{4})(\D)?(?&lt;month&gt;\d{2})?(\D)?(?&lt;day&gt;\d{2})?$"/>
 ...
 ----
 

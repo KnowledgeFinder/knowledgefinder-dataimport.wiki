@@ -1,7 +1,7 @@
 ifdef::env-github[]
 :note-caption: :information_source:
 :important-caption: :heavy_exclamation_mark:
-:warning-caption: :warning: 
+:warning-caption: :warning:
 endif::[]
 
 :toc:
@@ -26,7 +26,7 @@ Solr instance or a Solr index.
 +
 [source, theme:]
 cd ./knowledgefinder-dataimport/utils/
-mvn clean test`
+mvn clean test
 
 If Maven runs out of memory set the environment variable `MAVEN_OPTS` e.
 g. to `-Xmx512m`.

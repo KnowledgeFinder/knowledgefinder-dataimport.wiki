@@ -1,1 +1,1 @@
-Solr is not designed to be used directly by end-users as a public API. have a look at link:https://wiki.apache.org/solr/SolrSecurity[Solr Security]
+Solr is not designed to be used directly by end-users as a public API. have a look at link:https://lucene.apache.org/solr/guide/7_3/securing-solr.html[Solr Security]

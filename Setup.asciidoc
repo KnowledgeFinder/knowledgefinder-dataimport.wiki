@@ -23,10 +23,7 @@ Solr 7]
 
 The solr index folder contains the solr configuration and the index.
 
-There are two options to setup the solr index folder:
-
-* Build the knowledgefinder-dataimport project together with a configuration project (for instructions see link:Build-Project[here]). In this case your solr home is the `solr-config` folder in your configuration project.
-* Copy the tar.gz of a compiled knowledgefinder-dataimport project to an appropriate folder in your filesystem (e.g. srv/PROJECTNAME/solr) and unzip it. The unziped folder is now you solr index folder.
+* Build the knowledgefinder-dataimport project together with a configuration project (for instructions see link:Build-Project[here]). The Solr home is the `solr-config` folder in your configuration project.
 
 == Start Solr
 
@@ -37,14 +34,14 @@ To start Solr manually do one of the folowing based on the OS:
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
 cd {UnzipDirectory}\solr-7.x.x
-bin/solr start -s {path_to_solr_index_folder}
+bin/solr start -s "{path}../../knowledgefinder-config-example/solr-config"
 ----
 * For *Windows*:
 +
 [source,theme:,Default;,brush:,powershell;,gutter:,false]
 ----
 cd {UnzipDirectory}\solr-7.x.x
-bin\solr.cmd start -s {path_to_solr_index_folder}
+bin\solr.cmd start -s "{path}..\..\knowledgefinder-config-example\solr-config"
 ----
 WARNING: It is recommended to use command prompt in Windows OS, rather than cygwin or other bash shells.
 
